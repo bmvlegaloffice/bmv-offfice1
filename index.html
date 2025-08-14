@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMV Office</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!--
+    SystemJS is a module loader that can be configured to transpile modules in the browser.
+    This is the standard way to run complex, multi-file apps without a build step.
+  -->
+  <script src="https://unpkg.com/systemjs@6.14.3/dist/system.min.js"></script>
+  <script src="https://unpkg.com/systemjs@6.14.3/dist/extras/named-register.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+  <script type="systemjs-importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@19.1.1",
+      "react-dom/client": "https://esm.sh/react-dom@19.1.1/client"
+    }
+  }
+  </script>
+
+  <script>
+    // Configure SystemJS to use Babel for transpiling TSX files
+    System.config({
+      babelOptions: {
+        reactOptions: {
+          /* optional */
+        }
+      },
+      meta: {
+        "*.tsx": {
+          loader: "plugin-babel"
+        }
+      },
+      map: {
+        "plugin-babel": "https://unpkg.com/systemjs-plugin-babel@latest/plugin-babel.js",
+        "systemjs-babel-build": "https://unpkg.com/systemjs-plugin-babel@latest/systemjs-babel-browser.js"
+      },
+      transpiler: "plugin-babel"
+    });
+
+    // Tell SystemJS to load the main application file. It will handle the rest.
+    System.import('./index.tsx');
+  </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "react/": "https://esm.sh/react@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "BMV Office-VERSION 2",
+  "description": "A modern web application for office management, inspired by legacy case management software. It helps users manage cases, clients, finances, and a legal library efficiently.",
+  "requestFramePermissions": []
+}
